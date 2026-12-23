@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mardongsss.github.io/sitemap.xml
+Sitemap: https://leaknote.github.io/sitemap.xml
