@@ -13,7 +13,7 @@
   var tagMap = DATA.tagMap || {};
   var STORAGE_KEY = DATA.storageKey || 'yuchulnote.checked.v1';
 
-  var state = { cat: 'all', query: '', sort: 'date-desc', checked: {} };
+  var state = { cat: 'all', query: '', sort: 'date-desc', checked: {}, flag: null };
   var checkedCount = 0;
 
   // ---------- DOM ----------
@@ -21,6 +21,11 @@
   var qClear = document.getElementById('q-clear');
   var sortSel = document.getElementById('sort');
   var chipBtns = Array.prototype.slice.call(document.querySelectorAll('.chips .chip'));
+  var flagLinks = Array.prototype.slice.call(document.querySelectorAll('[data-flag]'));
+  var flagBar = document.getElementById('flag-bar');
+  var flagBarText = document.getElementById('flag-bar-text');
+  var flagClear = document.getElementById('flag-clear');
+  var FLAG_LABEL = { sue: '단체소송 진행·제기된 사고', comp: '보상 확정 사고' };
   var checklist = document.getElementById('checklist');
   var checklistCount = document.getElementById('checklist-count');
   var checkedBadge = document.getElementById('checked-badge');
@@ -63,24 +68,39 @@
   }
 
   // ---------- 필터·정렬 ----------
+  function hasFlag(el) {
+    if (!state.flag) return true;
+    return (' ' + (el.dataset.flags || '') + ' ').indexOf(' ' + state.flag + ' ') !== -1;
+  }
   function applyFilters() {
     var q = state.query, cat = state.cat;
     var shownCards = 0, shownChecks = 0;
     cardItems.forEach(function (li) {
       var card = li.firstElementChild;
-      var ok = (cat === 'all' || card.dataset.cat === cat) && (!q || card.dataset.search.indexOf(q) !== -1);
+      var ok = (cat === 'all' || card.dataset.cat === cat) && (!q || card.dataset.search.indexOf(q) !== -1) && hasFlag(card);
       li.hidden = !ok;
       if (ok) shownCards++;
     });
     checkLabels.forEach(function (label) {
-      var ok = (cat === 'all' || label.dataset.cat === cat) && (!q || label.dataset.search.indexOf(q) !== -1);
+      var ok = (cat === 'all' || label.dataset.cat === cat) && (!q || label.dataset.search.indexOf(q) !== -1) && hasFlag(label);
       label.hidden = !ok;
       if (ok) shownChecks++;
     });
+    flagLinks.forEach(function (a) {
+      a.setAttribute('aria-pressed', state.flag === a.dataset.flag ? 'true' : 'false');
+    });
+    if (flagBar) {
+      if (state.flag) {
+        flagBar.hidden = false;
+        flagBarText.textContent = FLAG_LABEL[state.flag] + '만 보는 중 — ' + shownCards + '건';
+      } else {
+        flagBar.hidden = true;
+      }
+    }
 
     listEmpty.hidden = shownCards > 0;
     checkEmpty.hidden = shownChecks > 0;
-    if (q || cat !== 'all') {
+    if (q || cat !== 'all' || state.flag) {
       resultCount.innerHTML = '조건에 맞는 사고 <strong>' + shownCards + '</strong>건';
       checklistCount.textContent = incidents.length + '곳 중 ' + shownChecks + '곳';
     } else {
@@ -287,6 +307,22 @@
   chipBtns.forEach(function (b) {
     b.addEventListener('click', function () { setCategory(b.dataset.cat); });
   });
+  flagLinks.forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      var f = a.dataset.flag;
+      state.flag = (state.flag === f) ? null : f;
+      applyFilters();
+      if (state.flag) {
+        var target = document.getElementById('incidents');
+        if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  if (flagClear) flagClear.addEventListener('click', function () {
+    state.flag = null;
+    applyFilters();
+  });
   sortSel.addEventListener('change', function () { state.sort = sortSel.value; applySort(); });
   checklist.addEventListener('change', function (ev) {
     var inp = ev.target;
@@ -302,6 +338,7 @@
     qInput.value = '';
     state.query = '';
     qClear.hidden = true;
+    state.flag = null;
     setCategory('all');
     renderSummary && null;
   });
