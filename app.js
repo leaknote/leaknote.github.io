@@ -347,3 +347,15 @@
   applyFilters();
   renderSummary();
 })();
+
+/* 푸터 번역 링크(English · 日本語) — 현재 페이지 경로를 Google 번역 프록시 주소에 반영 */
+(function () {
+  var links = document.querySelectorAll('.footer-tr a[data-tr-lang]');
+  if (!links.length) return;
+  var path = location.pathname.replace(/^\/+/, '');
+  for (var i = 0; i < links.length; i++) {
+    var lang = links[i].getAttribute('data-tr-lang');
+    links[i].href = 'https://leaknote-github-io.translate.goog/' + path + location.search +
+      (location.search ? '&' : '?') + '_x_tr_sl=ko&_x_tr_tl=' + lang + '&_x_tr_hl=ko';
+  }
+})();
