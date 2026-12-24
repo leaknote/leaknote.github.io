@@ -12,6 +12,9 @@
   incidents.forEach(function (inc) { byId[inc.id] = inc; });
   var tagMap = DATA.tagMap || {};
   var STORAGE_KEY = DATA.storageKey || 'yuchulnote.checked.v1';
+  var nKnown = incidents.filter(function (inc) { return inc.leakConfirmed; }).length;
+  var SUMMARY_WARN = '<p class="summary-warn">이 목록에 없어도 안전하다는 뜻이 아닙니다. 공식 채널에서 직접 확인하세요.</p>' +
+    '<p class="summary-scope">수록 범위: 언론 보도·공식 공지 확인분 중심, 2026-11-22 이후 보도분 집중 수록. 2026년 1~11월 21일 보도분은 일부만 반영.</p>';
 
   var state = { cat: 'all', query: '', sort: 'date-desc', checked: {}, flag: null };
   var checkedCount = 0;
@@ -25,7 +28,7 @@
   var flagBar = document.getElementById('flag-bar');
   var flagBarText = document.getElementById('flag-bar-text');
   var flagClear = document.getElementById('flag-clear');
-  var FLAG_LABEL = { sue: '단체소송 진행·제기된 사고', comp: '보상 확정 사고' };
+  var FLAG_LABEL = { sue: '소송 진행·제기된 사고', comp: '보상 확정 사고' };
   var checklist = document.getElementById('checklist');
   var checklistCount = document.getElementById('checklist-count');
   var checkedBadge = document.getElementById('checked-badge');
@@ -104,7 +107,7 @@
       resultCount.innerHTML = '조건에 맞는 사고 <strong>' + shownCards + '</strong>건';
       checklistCount.textContent = incidents.length + '곳 중 ' + shownChecks + '곳';
     } else {
-      resultCount.innerHTML = '전체 <strong>' + incidents.length + '</strong>건';
+      resultCount.innerHTML = '전체 <strong>' + incidents.length + '</strong>건 <span class="rc-sub">(확정·보도 ' + nKnown + ' · 미확인 ' + (incidents.length - nKnown) + ')</span>';
       checklistCount.textContent = '전체 ' + incidents.length + '곳';
     }
     if (q && !checklist.open) checklist.open = true;
@@ -221,7 +224,7 @@
       summaryEl.classList.remove('has-result');
       summaryBody.innerHTML =
         '<p class="summary-empty"><strong>아직 체크한 서비스가 없습니다.</strong> 아래 체크리스트에서 내가 쓰는 서비스를 골라 보세요.</p>' +
-        '<p class="summary-sub">체크한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>';
+        '<p class="summary-sub">체크한 내용은 이 브라우저에만 저장되며 서버로 전송되지 않습니다.</p>' + SUMMARY_WARN;
       return;
     }
 
@@ -287,6 +290,7 @@
     html += '</div><button type="button" class="btn btn-outline" id="clear-checked" style="min-height:44px">체크 모두 지우기</button></div>';
 
     summaryBody.innerHTML = html;
+    summaryBody.insertAdjacentHTML('beforeend', SUMMARY_WARN);
   }
 
   // ---------- 초기화 ----------
@@ -346,6 +350,38 @@
   applySort();
   applyFilters();
   renderSummary();
+})();
+
+/* 상세 페이지 '지금 할 일 3단계' 완료 표시 — localStorage(yuchulnote.steps.v1)에만 저장 */
+(function () {
+  var stepsList = document.querySelector('.steps[data-incident]');
+  if (!stepsList) return;
+  var KEY = 'yuchulnote.steps.v1';
+  var id = stepsList.getAttribute('data-incident');
+  var all = {};
+  try { all = JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch (e) { all = {}; }
+  var done = all[id] || {};
+  var boxes = Array.prototype.slice.call(stepsList.querySelectorAll('.step-check'));
+  var progress = document.getElementById('steps-progress');
+  function updateProgress() {
+    if (!progress) return;
+    var n = boxes.filter(function (b) { return b.checked; }).length;
+    progress.textContent = n ? ('완료 ' + n + '/' + boxes.length) : '';
+  }
+  boxes.forEach(function (box) {
+    var k = box.getAttribute('data-step');
+    box.checked = !!done[k];
+    var item = box.closest('.step-item');
+    if (item) item.classList.toggle('is-done', box.checked);
+    box.addEventListener('change', function () {
+      if (box.checked) done[k] = true; else delete done[k];
+      all[id] = done;
+      if (item) item.classList.toggle('is-done', box.checked);
+      try { window.localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {}
+      updateProgress();
+    });
+  });
+  updateProgress();
 })();
 
 /* 푸터 번역 링크(English · 日本語) — 현재 페이지 경로를 Google 번역 프록시 주소에 반영 */
