@@ -28,7 +28,7 @@
   var flagBar = document.getElementById('flag-bar');
   var flagBarText = document.getElementById('flag-bar-text');
   var flagClear = document.getElementById('flag-clear');
-  var FLAG_LABEL = { sue: '소송 진행·제기된 사고', comp: '보상 확정 사고' };
+  var FLAG_LABEL = { sue: '소송 진행·제기된 사고', considering: '소송 검토 중(소송 제기 전 단계) 사고', comp: '보상 확정 사고' };
   var checklist = document.getElementById('checklist');
   var checklistCount = document.getElementById('checklist-count');
   var checkedBadge = document.getElementById('checked-badge');
