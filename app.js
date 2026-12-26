@@ -13,8 +13,8 @@
   var tagMap = DATA.tagMap || {};
   var STORAGE_KEY = DATA.storageKey || 'yuchulnote.checked.v1';
   var nKnown = incidents.filter(function (inc) { return inc.leakConfirmed; }).length;
-  var SUMMARY_WARN = '<p class="summary-warn">이 목록에 없어도 안전하다는 뜻이 아닙니다. 공식 채널에서 직접 확인하세요.</p>' +
-    '<p class="summary-scope">수록 범위: 언론 보도·공식 공지 확인분 중심, 2026-11-22 이후 보도분 집중 수록. 2026년 1~11월 21일 보도분은 일부만 반영.</p>';
+  var SUMMARY_WARN = '<p class="summary-warn">' + esc(DATA.siteWarn || '이 목록에 없어도 안전하다는 뜻이 아닙니다. 공식 채널에서 직접 확인하세요.') + '</p>' +
+    '<p class="summary-scope">' + esc(DATA.scopeNote || '') + '</p>';
 
   var state = { cat: 'all', query: '', sort: 'date-desc', checked: {}, flag: null };
   var checkedCount = 0;
