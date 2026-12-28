@@ -395,3 +395,77 @@
       (location.search ? '&' : '?') + '_x_tr_sl=ko&_x_tr_tl=' + lang + '&_x_tr_hl=ko';
   }
 })();
+
+/* 상세 페이지 ‘업체에 보낼 문의문 초안’ 복사 (2026-12-29) — navigator.clipboard 우선, 실패 시 선택 복사 후 안내 */
+(function () {
+  var btn = document.querySelector('[data-copy-target]');
+  if (!btn) return;
+  var target = document.getElementById(btn.getAttribute('data-copy-target'));
+  var status = document.getElementById('copy-status');
+  if (!target) return;
+  var label = btn.textContent;
+  function say(msg) { if (status) status.textContent = msg; }
+  function fallbackCopy() {
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(target);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      var ok = document.execCommand && document.execCommand('copy');
+      sel.removeAllRanges();
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function done() {
+    say('문의문을 복사했습니다. 업체 고객센터에 붙여넣어 보내세요.');
+    btn.textContent = '복사됨 ✓';
+    window.setTimeout(function () { btn.textContent = label; }, 2500);
+  }
+  function fail() {
+    say('자동 복사가 되지 않았습니다. 문의문을 길게 눌러 전체 선택한 뒤 복사해 주세요.');
+  }
+  btn.addEventListener('click', function () {
+    var text = target.textContent || '';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (fallbackCopy()) done(); else fail(); });
+    } else if (fallbackCopy()) {
+      done();
+    } else {
+      fail();
+    }
+  });
+})();
+
+/* 상세 페이지 반응 3버튼(당연/부족/분노) — localStorage(yuchulnote.reaction.v1)에만 저장, 전송 없음 (2026-12-29) */
+(function () {
+  var group = document.querySelector('.reaction-btns[data-incident]');
+  if (!group) return;
+  var KEY = 'yuchulnote.reaction.v1';
+  var id = group.getAttribute('data-incident');
+  var status = document.getElementById('reaction-status');
+  var all = {};
+  try { all = JSON.parse(window.localStorage.getItem(KEY) || '{}') || {}; } catch (e) { all = {}; }
+  var btns = Array.prototype.slice.call(group.querySelectorAll('.reaction-btn'));
+  function paint(val) {
+    btns.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-reaction') === val ? 'true' : 'false');
+    });
+  }
+  paint(all[id] || null);
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-reaction');
+      if (all[id] === v) {
+        delete all[id];
+        paint(null);
+        if (status) status.textContent = '선택을 취소했습니다.';
+      } else {
+        all[id] = v;
+        paint(v);
+        if (status) status.textContent = '‘' + v + '’으로 저장했습니다. 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.';
+      }
+      try { window.localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {}
+    });
+  });
+})();
