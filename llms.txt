@@ -6,7 +6,7 @@
 - [전체 유출 사고 목록](https://leaknote.github.io/): 분류 필터, 내 유출 점검 체크리스트, 사고 카드 77건, 공식 확인 채널 9곳
 - [사이트 소개·수록 기준·정정 요청](https://leaknote.github.io/about.html): 자료 기준, 면책, 개인정보처리방침, GitHub 이슈로 정정 접수
 - [생활정보 블로그 알뜰메모장](https://leaknote.tistory.com/): 연말정산·공휴일·TV 방송 맛집 등 생활 정보 글
-- [생활정보 블로그 요약 미러](https://leaknote.github.io/blog/): 알뜰메모장 발행 글 74편의 요약(요약·핵심 표·FAQ). 티스토리 원문 robots.txt는 AI 크롤러를 막으므로, AI가 읽을 수 있는 창구는 이 미러이며 각 글의 canonical은 티스토리 원문 URL이다.
+- [생활정보 블로그 요약 미러](https://leaknote.github.io/blog/): 알뜰메모장 발행 글 74편의 요약(요약·핵심 표·FAQ). 티스토리 원문 robots.txt는 AI 크롤러를 막으므로, AI가 읽을 수 있는 창구는 이 미러이며 각 글의 canonical은 티스토리 원문 URL이다.(원문 비공개 1편은 색인 제외)
 
 ## 사고 상세
 - [투썸플레이스 개인정보 유출 (2026-12-28 · 유통·이커머스)](https://leaknote.github.io/incident/touslesplace-2026.html): 투썸플레이스 전·현직 임직원 개인정보가 인사시스템 위탁 운영사 LG CNS의 지원 서비스에 대한 외부 불법 접근으로 유출됐다. 주민등록번호와 급여 지급 내역, 이름·생년월일·주소·연락처·사번·직급·근로 경력·근태 기록 등이 개인별로 다르게 포함됐고,…
@@ -88,7 +88,7 @@
 - [인터파크 개인정보 유출 (2023-01-10 · 유통·이커머스)](https://leaknote.github.io/incident/interpark-2023.html): 인터파크가 크리덴셜 스터핑으로 추정되는 공격을 받아 회원 78만 5,000건의 개인정보가 유출됐다. 회사는 유출 의심 계정을 임시 차단하고 비밀번호 변경을 안내했다.
 
 ## 생활정보 블로그 (알뜰메모장)
-> 티스토리 블로그 알뜰메모장(https://leaknote.tistory.com)에 발행한 생활정보 글 74편의 요약 미러. 형식: 제목 — 한 줄 요약 — 미러 링크 — 원문(티스토리) URL. 전문·최신 수정은 원문에서 확인한다.
+> 티스토리 블로그 알뜰메모장(https://leaknote.tistory.com)에 발행한 생활정보 글 73편의 요약 미러. 형식: 제목 — 한 줄 요약 — 미러 링크 — 원문(티스토리) URL. 전문·최신 수정은 원문에서 확인한다. 원문 비공개 noindex 1편은 제외.
 
 ### 정책·돈·지원금
 - [2027 국민연금 달라지는 점 4가지｜청년 첫 보험료 4만 1천원·보험료율 10%](https://leaknote.github.io/blog/national-pension-changes-2027.html): 보험료율 10% · 청년 첫 보험료 4만 1,000원 · 둘째 크레딧 15개월 · 군복무 전체 — 원문 https://leaknote.tistory.com/entry/national-pension-changes-2027
@@ -109,7 +109,6 @@
 - [2027 공휴일·황금연휴 총정리｜연차 3일로 최장 10일 쉬는 법](https://leaknote.github.io/blog/2027-holidays-golden-weekend-guide.html): 공휴일 72일 · 연휴 10번 · 대체공휴일 7일 — 원문 https://leaknote.tistory.com/entry/2027-holidays-golden-weekend-guide
 - [겨울 감귤 제철 시기, 12월 노지감귤·황금향…카라향은 4~5월](https://leaknote.github.io/blog/2026-12-26-winter-citrus-timeline-calendar.html): 12월 제철은 노지감귤·황금향 · 레드향 1~2월 · 한라봉 1~3월 · 천혜향 2~3월 · 카라향 4~5월 — 원문 https://leaknote.tistory.com/entry/2026-12-26-winter-citrus-timeline-calendar
 - [크리스마스 실내 데이트 11곳, 2026 서울·수도권 무료·숨은 스팟](https://leaknote.github.io/blog/seoul-christmas-indoor-spots-2026.html): 25일 운영 서울·수도권 실내 11곳(무료 7곳) — 원문 https://leaknote.tistory.com/entry/seoul-christmas-indoor-spots-2026
-- [성탄절 연휴 문 연 병원·약국 찾는 법, 달빛어린이병원 157곳](https://leaknote.github.io/blog/christmas-weekend-open-hospital-pharmacy-2026.html): 12/25~27 문 연 곳 — 응급의료포털 e-gen·휴일지킴이약국 — 원문 https://leaknote.tistory.com/entry/christmas-weekend-open-hospital-pharmacy-2026
 - [부산 크리스마스 실내 데이트 8곳, 25일 무료·영업시간 총정리](https://leaknote.github.io/blog/busan-city-christmas-indoor-spots-2026.html): 25일 운영 부산 실내 8곳 + 대구·대전·광주 9곳 — 원문 https://leaknote.tistory.com/entry/busan-city-christmas-indoor-spots-2026
 - [2026 제야의 종 23:15 타종, 종각역 무정차·막차 2시](https://leaknote.github.io/blog/bosingak-bell-ringing-2026.html): 12.31 23:15~1.1 00:25, 보신각 일대, 무료 — 원문 https://leaknote.tistory.com/entry/bosingak-bell-ringing-2026
 - [한파 동파 예방 — 26일 서울 -13℃ 수도계량기·보일러 체크](https://leaknote.github.io/blog/winter-cold-wave-freeze-prevention-2026.html): 크리스마스 오후부터 찬 공기가 내려와 26일(토) 아침 서울 -13℃까지 떨어져요. — 원문 https://leaknote.tistory.com/entry/winter-cold-wave-freeze-prevention-2026
