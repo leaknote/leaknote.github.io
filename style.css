@@ -418,3 +418,14 @@ h1.site-title .hl::after{content:"";position:absolute;left:-2px;right:-2px;botto
   .hero{padding:36px 0 10px}
   .section{padding:36px 0 6px}
 }
+
+/* 블로그 요약 미러 (/blog/, 2026-12-30) — 기존 카드·표·FAQ 클래스 재사용, 추가분만 */
+.blog-summary{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.blog-summary li{padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.blog-summary .k{display:inline-block;margin-right:8px;font-weight:900;color:var(--ink)}
+.blog-lead{margin-top:10px;color:var(--ink-2)}
+.blog-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.blog-cta .btn{flex:1 1 auto}
+.card-desc{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.55}
+.toc a .chip-count{margin-left:6px;font-size:12px;opacity:.75}
+@media (max-width:420px){.site-nav a{padding:0 7px}}
